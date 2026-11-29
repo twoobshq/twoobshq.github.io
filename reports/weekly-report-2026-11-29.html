@@ -1,0 +1,358 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>TWOOBS Weekly Report &mdash; Week ending 29 Nov 2026</title>
+<style>
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+  body { font-family: -apple-system, BlinkMacSystemFont, "Helvetica Neue", Arial, sans-serif;
+         background: #F0E0C4; color: #000; padding: 32px 24px; max-width: 1600px; }
+  .logo { width: 100px; height: auto; margin-bottom: 8px; display: block; }
+  .wordmark { font-size: 11px; font-weight: 700; letter-spacing: 0.12em; text-transform: uppercase;
+              margin-bottom: 4px; display: none; }
+  .report-title  { font-size: 26px; font-weight: 700; margin-bottom: 4px; }
+  .report-period { font-size: 13px; color: #666; margin-bottom: 32px; }
+  .page-wrapper { display: grid; grid-template-columns: 1fr 480px; gap: 20px; align-items: start; }
+  .main-content { min-width: 0; }
+  .analyst-sidebar { position: sticky; top: 24px; }
+  .section { background: #fff; border-radius: 8px; padding: 24px; margin-bottom: 16px; }
+  .section-title { font-size: 10px; font-weight: 700; letter-spacing: 0.1em; text-transform: uppercase;
+                   opacity: 0.5; margin-bottom: 16px; }
+  .section-inner { display: grid; grid-template-columns: 1fr 300px; gap: 24px; align-items: start; }
+  .section-data { overflow-x: auto; }
+  .notes-col { }
+  .notes-label { font-size: 10px; font-weight: 700; letter-spacing: 0.1em; text-transform: uppercase;
+                 color: #bbb; margin-bottom: 8px; }
+  .notes-field { min-height: 80px; padding: 10px 12px; background: #fafafa; border: 1px solid #eee;
+                 border-radius: 4px; font-size: 12px; line-height: 1.6; outline: none; cursor: text;
+                 font-family: inherit; word-wrap: break-word; overflow-wrap: break-word; white-space: pre-wrap; }
+  .notes-field:focus { border-color: #D9E300; background: #fff; box-shadow: 0 0 0 2px rgba(217,227,0,0.2); }
+  .notes-field:empty::before { content: "Add notes..."; color: #ccc; pointer-events: none; display: block; }
+  table { width: 100%; border-collapse: collapse; font-size: 13px; }
+  thead th { font-size: 10px; font-weight: 700; letter-spacing: 0.07em; text-transform: uppercase;
+             color: #999; text-align: right; padding: 0 10px 10px 10px; border-bottom: 1px solid #eee;
+             white-space: nowrap; }
+  thead th:first-child { text-align: left; min-width: 190px; }
+  tbody td { padding: 9px 10px; text-align: right; border-bottom: 1px solid rgba(0,0,0,0.04);
+             white-space: nowrap; font-variant-numeric: tabular-nums; }
+  tbody td:first-child { text-align: left; color: #333; font-size: 13px; }
+  tbody tr:last-child td { border-bottom: none; }
+  tbody tr:hover { background: rgba(0,0,0,0.015); }
+  .sales-row td { font-weight: 700; background: rgba(217,227,0,0.15); }
+  .pos  { color: #007836; font-weight: 600; }
+  .neg  { color: #FF2E8B; font-weight: 600; }
+  .neut { color: #888; }
+  .manual { color: #bbb; font-style: italic; font-size: 12px; }
+  .visits-input { border: 1px solid #ddd; border-radius: 3px; padding: 2px 6px; font-size: 13px; width: 90px; font-family: inherit; text-align: right; background: #fafafa; }
+  .visits-input:focus { outline: none; border-color: #D9E300; background: #fff; }
+  .visits-input::placeholder { color: #bbb; font-style: italic; }
+  .cover-low { color: #FF2E8B; font-weight: 700; }
+  .cover-mid { color: #FF8040; font-weight: 700; }
+  .cover-ok  { color: #007836; font-weight: 600; }
+  .two-col { display: grid; grid-template-columns: 1fr 1fr; gap: 24px; }
+  .subsection-label { font-size: 10px; font-weight: 700; letter-spacing: 0.08em; text-transform: uppercase;
+                      color: #aaa; margin-bottom: 12px; }
+  .legend { display: flex; gap: 16px; margin-top: 14px; padding-top: 12px; border-top: 1px solid #eee; }
+  .legend-item { font-size: 11px; display: flex; align-items: center; gap: 5px; }
+  .dot { width: 8px; height: 8px; border-radius: 50%; display: inline-block; }
+  .analyst-persona { margin-bottom: 20px; padding-bottom: 20px; border-bottom: 1px solid #eee; }
+  .analyst-persona:last-child { border-bottom: none; margin-bottom: 0; padding-bottom: 0; }
+  .persona-name { font-size: 10px; font-weight: 700; letter-spacing: 0.1em; text-transform: uppercase;
+                  color: #888; margin-bottom: 10px; }
+  .analyst-subhead { font-size: 10px; font-weight: 700; text-transform: uppercase; letter-spacing: 0.07em;
+                     color: #bbb; margin: 10px 0 5px; }
+  .analyst-item { font-size: 12px; line-height: 1.55; margin-bottom: 4px; }
+  .analyst-action { font-size: 12px; font-weight: 600; line-height: 1.5; margin-top: 10px; padding: 8px 10px;
+                    background: rgba(217,227,0,0.2); border-radius: 4px; }
+  @media (max-width: 900px) {
+    .page-wrapper { grid-template-columns: 1fr; }
+    .analyst-sidebar { position: static; }
+    .two-col { grid-template-columns: 1fr; }
+    .section-inner { grid-template-columns: 1fr; }
+  }
+</style>
+</head>
+<body>
+
+<div class="wordmark">TWOOBS</div>
+<div class="report-title">Weekly Report</div>
+<div class="report-period">Week ending Sunday 29 Nov 2026 &nbsp;&middot;&nbsp; Mon 23 Nov &ndash; Sun 29 Nov 2026</div>
+<div class="page-wrapper">
+  <div class="main-content">
+    
+<div class="section">
+  <div class="section-title">Total Brand &mdash; Week ending 29 Nov 2026 &nbsp;&middot;&nbsp; LY 24 Nov &ndash; 30 Nov 2025</div>
+  <div class="section-inner">
+    <div class="section-data"><table>
+      <thead><tr>
+  <th></th><th>Actual</th><th>Forecast</th><th>LY</th><th>vs LY</th><th>vs Forecast</th>
+</tr></thead>
+      <tbody>
+        <tr><td>Sales</td><td>$288,271</td><td><span class="neut">$217,000</span></td><td><span class="neut">$158,464</span></td><td><span class="pos">+$129,808 (+82%)</span></td><td><span class="pos">+$71,271 (+33%)</span></td></tr>
+        <tr><td>Transactions</td><td>1,934</td><td><span class="neut">1,550</span></td><td><span class="neut">1,074</span></td><td><span class="pos">+860 (+80%)</span></td><td><span class="pos">+384 (+25%)</span></td></tr>
+        <tr><td>Units</td><td>2,511</td><td><span class="neut">&mdash;</span></td><td><span class="neut">1,692</span></td><td><span class="pos">+819 (+48%)</span></td><td><span class="neut">&mdash;</span></td></tr>
+        <tr><td>ATV</td><td>$149</td><td><span class="neut">$140</span></td><td><span class="neut">$148</span></td><td><span class="pos">+$2 (+1%)</span></td><td><span class="pos">+$9 (+6%)</span></td></tr>
+        <tr><td>UPT</td><td>1.30</td><td><span class="neut">&mdash;</span></td><td><span class="neut">1.58</span></td><td><span class="neg">-0.28 (-18%)</span></td><td><span class="neut">&mdash;</span></td></tr>
+        <tr><td>Gross Margin</td><td>75.7%</td><td><span class="neut">&mdash;</span></td><td><span class="neut">78.3%</span></td><td><span class="neg">-2.5pp</span></td><td><span class="neut">&mdash;</span></td></tr>
+      </tbody>
+    </table></div>
+    <div class="notes-col"><div class="notes-label">Notes</div><div class="notes-field" contenteditable="true" data-section="brand_lw" spellcheck="false"></div></div>
+  </div>
+</div>
+    
+<div class="section">
+  <div class="section-title">Total Brand &mdash; MTD (1 Nov &ndash; 29 Nov 2026)</div>
+  <div class="section-inner">
+    <div class="section-data"><table>
+      <thead><tr>
+  <th></th><th>Actual</th><th>Forecast</th><th>LY</th><th>vs LY</th><th>vs Forecast</th>
+</tr></thead>
+      <tbody>
+        <tr><td>Sales</td><td>$1,170,211</td><td><span class="neut">$866,000</span></td><td><span class="neut">$650,916</span></td><td><span class="pos">+$519,295 (+80%)</span></td><td><span class="pos">+$304,211 (+35%)</span></td></tr>
+        <tr><td>Transactions</td><td>7,560</td><td><span class="neut">6,186</span></td><td><span class="neut">4,618</span></td><td><span class="pos">+2,942 (+64%)</span></td><td><span class="pos">+1,374 (+22%)</span></td></tr>
+        <tr><td>Units</td><td>9,977</td><td><span class="neut">&mdash;</span></td><td><span class="neut">6,143</span></td><td><span class="pos">+3,834 (+62%)</span></td><td><span class="neut">&mdash;</span></td></tr>
+      </tbody>
+    </table></div>
+    <div class="notes-col"><div class="notes-label">Notes</div><div class="notes-field" contenteditable="true" data-section="brand_mtd" spellcheck="false"></div></div>
+  </div>
+</div>
+    
+<div class="section">
+  <div class="section-title">Online &mdash; Week ending 29 Nov 2026 &nbsp;&middot;&nbsp; LY 24 Nov &ndash; 30 Nov 2025</div>
+  <div class="section-inner">
+    <div class="section-data"><table>
+      <thead><tr>
+  <th></th><th>Actual</th><th>Forecast</th><th>LY</th><th>vs LY</th><th>vs Forecast</th>
+</tr></thead>
+      <tbody>
+        <tr><td>Sales</td><td>$275,911</td><td><span class="neut">$205,547</span></td><td><span class="neut">$151,789</span></td><td><span class="pos">+$124,122 (+82%)</span></td><td><span class="pos">+$70,364 (+34%)</span></td></tr>
+        <tr><td>Traffic</td><td>88,964</td><td><span class="neut">48,940</span></td><td><span class="neut">31,192</span></td><td><span class="pos">+57,772 (+185%)</span></td><td><span class="pos">+40,024 (+82%)</span></td></tr>
+        <tr><td>CVR</td><td>2.1%</td><td><span class="neut">3.0%</span></td><td><span class="neut">3.3%</span></td><td><span class="neg">-1.2pp</span></td><td><span class="neg">-0.9pp</span></td></tr>
+        <tr><td>Orders</td><td>1,840</td><td><span class="neut">1,468</span></td><td><span class="neut">1,027</span></td><td><span class="pos">+813 (+79%)</span></td><td><span class="pos">+372 (+25%)</span></td></tr>
+        <tr><td>ATV</td><td>$150</td><td><span class="neut">$140</span></td><td><span class="neut">$148</span></td><td><span class="pos">+$2 (+1%)</span></td><td><span class="pos">+$10 (+7%)</span></td></tr>
+        <tr><td>New Customer %</td><td>71.6%</td><td><span class="neut">65%</span></td><td><span class="neut">54.5%</span></td><td><span class="pos">+17.0pp</span></td><td><span class="pos">+6.6pp</span></td></tr>
+        <tr><td>ROAS</td><td>5.1&times;</td><td><span class="neut">3.0&times;</span></td><td><span class="neut">3.1&times;</span></td><td><span class="pos">+2.0&times;</span></td><td><span class="pos">+2.1&times;</span></td></tr>
+        <tr><td>CPA</td><td>$30</td><td><span class="neut">$65</span></td><td><span class="neut">$48</span></td><td><span class="neg">$-19 (-39%)</span></td><td><span class="neg">$-35 (-55%)</span></td></tr>
+      </tbody>
+    </table></div>
+    <div class="notes-col"><div class="notes-label">Notes</div><div class="notes-field" contenteditable="true" data-section="online_lw" spellcheck="false"></div></div>
+  </div>
+</div>
+    
+<div class="section">
+  <div class="section-title">Retail Store &mdash; Week ending 29 Nov 2026 &nbsp;&middot;&nbsp; LY 24 Nov &ndash; 30 Nov 2025</div>
+  <div class="section-inner">
+    <div class="section-data"><table>
+      <thead><tr>
+  <th></th><th>Actual</th><th>Forecast</th><th>LY</th><th>vs LY</th><th>vs Forecast</th>
+</tr></thead>
+      <tbody>
+        <tr><td>Sales</td><td>$12,360</td><td><span class="neut">$11,453</span></td><td><span class="neut">$6,674</span></td><td><span class="pos">+$5,686 (+85%)</span></td><td><span class="pos">+$907 (+8%)</span></td></tr>
+        <tr>
+          <td>Visits</td>
+          <td><input type="number" id="store-visits" data-txns="94"
+               placeholder="enter visits" min="0" class="visits-input"></td>
+          <td><span class="neut">&mdash;</span></td>
+          <td><input type="number" id="store-visits-ly" data-txns="47"
+               placeholder="enter visits" min="0" class="visits-input"></td>
+          <td><span class="neut">&mdash;</span></td>
+          <td><span class="neut">&mdash;</span></td>
+        </tr>
+        <tr><td>Transactions</td><td>94</td><td><span class="neut">&mdash;</span></td><td><span class="neut">47</span></td><td><span class="pos">+47 (+100%)</span></td><td><span class="neut">&mdash;</span></td></tr>
+        <tr>
+          <td>CVR</td>
+          <td id="store-cvr"><span class="neut">&mdash;</span></td>
+          <td><span class="neut">&mdash;</span></td>
+          <td id="store-cvr-ly"><span class="neut">&mdash;</span></td>
+          <td id="store-cvr-vs-ly"><span class="neut">&mdash;</span></td>
+          <td><span class="neut">&mdash;</span></td>
+        </tr>
+        <tr><td>Units</td><td>104</td><td><span class="neut">&mdash;</span></td><td><span class="neut">57</span></td><td><span class="pos">+47 (+82%)</span></td><td><span class="neut">&mdash;</span></td></tr>
+        <tr><td>ATV</td><td>$131</td><td><span class="neut">&mdash;</span></td><td><span class="neut">$142</span></td><td><span class="neg">$-11 (-7%)</span></td><td><span class="neut">&mdash;</span></td></tr>
+        <tr><td>UPT</td><td>1.11</td><td><span class="neut">&mdash;</span></td><td><span class="neut">1.21</span></td><td><span class="neg">-0.11 (-9%)</span></td><td><span class="neut">&mdash;</span></td></tr>
+      </tbody>
+    </table></div>
+    <div class="notes-col"><div class="notes-label">Notes</div><div class="notes-field" contenteditable="true" data-section="store_lw" spellcheck="false"></div></div>
+  </div>
+</div>
+    
+<div class="section">
+  <div class="section-title">Returns &amp; Refunds</div>
+  <div class="section-inner">
+    <div class="section-data">
+      <div class="two-col">
+        <div>
+          <div class="subsection-label">Last Week</div>
+          <table>
+          <thead><tr>
+  <th></th><th>Actual</th><th>LY</th><th>vs LY</th>
+</tr></thead>
+          <tbody>
+            <tr><td>Units</td><td>106</td><td><span class="neut">44</span></td><td><span class="pos">+62 (+141%)</span></td></tr>
+            <tr><td>Value</td><td>$13,827</td><td><span class="neut">$5,814</span></td><td><span class="pos">+$8,013 (+138%)</span></td></tr>
+            <tr><td>Return Rate</td><td>4.3%</td><td><span class="neut">3.4%</span></td><td><span class="pos">+0.9pp</span></td></tr>
+          </tbody>
+        </table>
+        </div>
+        <div>
+          <div class="subsection-label">Month to Date</div>
+          <table>
+          <thead><tr>
+  <th></th><th>Actual</th><th>LY</th><th>vs LY</th>
+</tr></thead>
+          <tbody>
+            <tr><td>Units</td><td>288</td><td><span class="neut">185</span></td><td><span class="pos">+103 (+56%)</span></td></tr>
+            <tr><td>Value</td><td>$38,100</td><td><span class="neut">$23,405</span></td><td><span class="pos">+$14,695 (+63%)</span></td></tr>
+            <tr><td>Return Rate</td><td>3.0%</td><td><span class="neut">3.3%</span></td><td><span class="neg">-0.3pp</span></td></tr>
+          </tbody>
+        </table>
+        </div>
+      </div>
+    </div>
+    <div class="notes-col"><div class="notes-label">Notes</div><div class="notes-field" contenteditable="true" data-section="returns" spellcheck="false"></div></div>
+  </div>
+</div>
+    
+<div class="section">
+  <div class="section-title">Stock Report &mdash; by Product</div>
+  <div class="section-inner">
+    <div class="section-data">
+      <table>
+        <thead><tr>
+          <th>Product</th><th>SOH</th><th>Sold LW</th><th>Sold LY</th>
+          <th>Wks Cover</th><th>Unit %</th><th>$ %</th>
+        </tr></thead>
+        <tbody><tr><td>The BFF+</td><td>2,749</td><td>997</td><td><span class="neut">278</span></td><td><span class="cover-low">2.8</span></td><td>39.7%</td><td>46.5%</td></tr><tr><td>The BFF</td><td>4,790</td><td>587</td><td><span class="neut">318</span></td><td><span class="cover-ok">8.2</span></td><td>23.4%</td><td>21.9%</td></tr><tr><td>The OG</td><td>2,752</td><td>212</td><td><span class="neut">163</span></td><td><span class="cover-ok">13.0</span></td><td>8.4%</td><td>9.2%</td></tr><tr><td>The OG+</td><td>2,830</td><td>199</td><td><span class="neut">154</span></td><td><span class="cover-ok">14.2</span></td><td>7.9%</td><td>10.4%</td></tr><tr><td>Blooper Booper</td><td>1,137</td><td>140</td><td><span class="neut">41</span></td><td><span class="cover-ok">8.1</span></td><td>5.6%</td><td>0.6%</td></tr><tr><td>Protecty Stuff</td><td>3,900</td><td>108</td><td><span class="neut">110</span></td><td><span class="cover-ok">36.1</span></td><td>4.3%</td><td>0.6%</td></tr><tr><td>The Seeker</td><td>776</td><td>86</td><td><span class="neut">0</span></td><td><span class="cover-ok">9.0</span></td><td>3.4%</td><td>4.3%</td></tr><tr><td>Good Socks</td><td>347</td><td>36</td><td><span class="neut">8</span></td><td><span class="cover-ok">9.6</span></td><td>1.4%</td><td>0.3%</td></tr><tr><td>Rosy Thingys</td><td>278</td><td>35</td><td><span class="neut">0</span></td><td><span class="cover-mid">7.9</span></td><td>1.4%</td><td>0.4%</td></tr><tr><td>Pom Pom Thingys</td><td>301</td><td>28</td><td><span class="neut">18</span></td><td><span class="cover-ok">10.8</span></td><td>1.1%</td><td>0.3%</td></tr><tr><td>The Sneaky Jane</td><td>1,978</td><td>28</td><td><span class="neut">53</span></td><td><span class="cover-ok">70.6</span></td><td>1.1%</td><td>1.7%</td></tr><tr><td>Thingys</td><td>199</td><td>24</td><td><span class="neut">30</span></td><td><span class="cover-ok">8.3</span></td><td>1.0%</td><td>0.2%</td></tr><tr><td>The Gift of TWOOBS</td><td>1,807</td><td>20</td><td><span class="neut">3</span></td><td><span class="cover-ok">90.3</span></td><td>0.8%</td><td>0.7%</td></tr><tr><td>$5 Donation to Edgar's Mission</td><td>490</td><td>2</td><td><span class="neut">0</span></td><td><span class="cover-ok">245.0</span></td><td>0.1%</td><td>0.0%</td></tr><tr><td>This Candle Smells Like My Feet</td><td>76</td><td>2</td><td><span class="neut">3</span></td><td><span class="cover-ok">38.0</span></td><td>0.1%</td><td>0.0%</td></tr><tr><td>Bungee Thingys</td><td>14</td><td>1</td><td><span class="neut">0</span></td><td><span class="cover-ok">14.0</span></td><td>0.0%</td><td>0.0%</td></tr><tr><td>Carbon Neutral Order</td><td>0</td><td>1</td><td><span class="neut">0</span></td><td><span class="cover-low">0.0</span></td><td>0.0%</td><td>0.0%</td></tr><tr><td>Conscious Convos</td><td>117</td><td>0</td><td><span class="neut">1</span></td><td>&mdash;</td><td>0.0%</td><td>0.0%</td></tr><tr><td>Fancy Thingys</td><td>0</td><td>0</td><td><span class="neut">2</span></td><td>&mdash;</td><td>0.0%</td><td>0.0%</td></tr><tr><td>Hanti Choker</td><td>0</td><td>0</td><td><span class="neut">0</span></td><td>&mdash;</td><td>0.0%</td><td>0.0%</td></tr><tr><td>Hanti Sunlace</td><td>0</td><td>0</td><td><span class="neut">1</span></td><td>&mdash;</td><td>0.0%</td><td>0.0%</td></tr><tr><td>Rose Choker</td><td>13</td><td>0</td><td><span class="neut">0</span></td><td>&mdash;</td><td>0.0%</td><td>0.0%</td></tr><tr><td>Rose Sunlace</td><td>24</td><td>0</td><td><span class="neut">0</span></td><td>&mdash;</td><td>0.0%</td><td>0.0%</td></tr><tr><td>The BAE</td><td>0</td><td>0</td><td><span class="neut">1</span></td><td>&mdash;</td><td>0.0%</td><td>0.0%</td></tr><tr><td>The Keybee-Jeebee</td><td>279</td><td>0</td><td><span class="neut">1</span></td><td>&mdash;</td><td>0.0%</td><td>0.0%</td></tr><tr><td>Collaboration - Cungelella</td><td>26</td><td>0</td><td><span class="neut">0</span></td><td>&mdash;</td><td>0.0%</td><td>0.0%</td></tr><tr><td>the og kids</td><td>50</td><td>0</td><td><span class="neut">0</span></td><td>&mdash;</td><td>0.0%</td><td>0.0%</td></tr><tr><td>thingys kids</td><td>1</td><td>0</td><td><span class="neut">0</span></td><td>&mdash;</td><td>0.0%</td><td>0.0%</td></tr></tbody>
+      </table>
+      <div class="legend">
+        <div class="legend-item"><span class="dot" style="background:#FF2E8B"></span> Under 4 wks &mdash; urgent</div>
+        <div class="legend-item"><span class="dot" style="background:#FF8040"></span> 4&ndash;8 wks &mdash; watch</div>
+        <div class="legend-item"><span class="dot" style="background:#007836"></span> 8+ wks &mdash; healthy</div>
+      </div>
+    </div>
+    <div class="notes-col"><div class="notes-label">Notes</div><div class="notes-field" contenteditable="true" data-section="stock" spellcheck="false"></div></div>
+  </div>
+</div>
+  </div>
+  
+<div class="analyst-sidebar">
+  <div class="section">
+    <div class="section-title">Analyst Notes</div>
+    
+<div class="analyst-persona">
+  <div class="persona-name">Ecommerce &amp; Conversion</div>
+  <div class="analyst-subhead">Working</div><div class="analyst-item">Paid social is doing the heavy lifting this week, accounting for 59% of all sessions and helping push online sales to $275,911 — up 81.8% on last year — while the average order value of $150 is comfortably ahead of the $140 forecast.</div><div class="analyst-item">Email is punching below its weight relative to its role in the channel mix, delivering only 4% of sessions despite having strong open rates in campaign sends this week, suggesting the audience is engaged but not clicking through to purchase at the volume you would expect.</div>
+  <div class="analyst-subhead">Needs Attention</div><div class="analyst-item">Conversion rate at 2.07% is well below both last year (3.29%) and the forecast (3.0%), meaning the surge in paid social traffic is bringing in a larger share of cold, less purchase-ready visitors who are not converting at the same rate as your usual audience.</div><div class="analyst-item">The return rate has risen to 4.3% from 3.4% last year, adding $13,827 in returns value — worth monitoring as Black Friday volume scales up to ensure it does not quietly erode net sales gains.</div>
+  <div class="analyst-action">This week: Audit the landing pages and on-site journey that paid social traffic is hitting this week to identify any friction points — load speed, sizing information, or offer clarity — that could lift conversion rate back toward the 3.0% forecast.</div>
+</div>
+<div class="analyst-persona">
+  <div class="persona-name">Paid Media</div>
+  <div class="analyst-subhead">Working</div><div class="analyst-item">Total paid media is delivering exceptional efficiency this week, with a return on ad spend of 5.1x against a forecast of 3.0x and a cost per order of just $30 versus a forecast of $65 — both Meta and Google are well inside target.</div><div class="analyst-item">The two BFF-focused Google Shopping campaigns ($1,707 and $1,089 respectively) are well-timed given the BFF+ moved 997 units this week, suggesting the creative and product alignment between ads and top sellers is working.</div>
+  <div class="analyst-subhead">Needs Attention</div><div class="analyst-item">Meta is absorbing nearly 90% of total paid spend at $48,656, which is driving strong volume but creates meaningful concentration risk — if Meta performance shifts next week as the Black Friday window closes, there is limited Google budget to absorb the gap.</div><div class="analyst-item">Google spend has more than doubled year-on-year to $5,715 but remains a small share of the total mix, so it is worth confirming whether the PMAX and prospecting campaigns are genuinely adding incremental reach or overlapping with Meta audiences.</div>
+  <div class="analyst-action">This week: Before the Black Friday period fully winds down, set a contingency budget split for next week that gives Google a larger share of spend in case Meta costs rise post-event, so you are not caught short on volume.</div>
+</div>
+<div class="analyst-persona">
+  <div class="persona-name">Retention &amp; Revenue</div>
+  <div class="analyst-subhead">Working</div><div class="analyst-item">The Black Friday Chaos V2 email sent on 27 November generated $5,460 in revenue with a 54.3% open rate, which is a strong result and suggests the subject line and send timing resonated well with the subscriber base.</div><div class="analyst-item">Average order value at $150 online is $10 ahead of forecast and steady against last year, meaning returning customers in particular are not trading down despite the promotional environment — a good sign for customer quality.</div>
+  <div class="analyst-subhead">Needs Attention</div><div class="analyst-item">New customers made up 71.6% of orders this week, well above both last year (54.5%) and the forecast (65%), which is great for acquisition but means retention work over the coming weeks will be critical to converting this influx into repeat buyers.</div><div class="analyst-item">The Christmas Reviews email on 29 November brought in only $1,807 — a sharp drop from the Black Friday send — which is partly expected as promotional urgency fades, but the content shift from offers to social proof may need a stronger call to action to drive purchases.</div>
+  <div class="analyst-action">This week: Build and schedule a post-Black Friday welcome flow or early repeat-purchase campaign specifically targeting the large cohort of new customers acquired this week, with the goal of getting a second order before Christmas.</div>
+</div>
+  </div>
+</div>
+</div>
+<script>
+(function(){
+  var SUPA_URL = 'https://brnnihstwcmswmzgwrbk.supabase.co';
+  var SUPA_KEY = 'eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJpc3MiOiJzdXBhYmFzZSIsInJlZiI6ImJybm5paHN0d2Ntc3dtemd3cmJrIiwicm9sZSI6ImFub24iLCJpYXQiOjE3Nzc1Mzk0NjAsImV4cCI6MjA5MzExNTQ2MH0.FTpAtc7iv_r95NRpQfJhMpzoBcN6NIWRhxdikCWCbV8';
+  var WEEK_END = '2026-11-29';
+  if (!SUPA_URL || !SUPA_KEY) { return; }
+  var HDR = {'apikey': SUPA_KEY, 'Authorization': 'Bearer ' + SUPA_KEY, 'Content-Type': 'application/json'};
+
+  var storeVisitsEl   = document.getElementById('store-visits');
+  var storeVisitsLyEl = document.getElementById('store-visits-ly');
+  var storeCvrEl      = document.getElementById('store-cvr');
+  var storeCvrLyEl    = document.getElementById('store-cvr-ly');
+  var storeCvrVsLyEl  = document.getElementById('store-cvr-vs-ly');
+
+  function calcStoreCVR() {
+    var v  = storeVisitsEl   ? parseInt(storeVisitsEl.value,   10) : NaN;
+    var vl = storeVisitsLyEl ? parseInt(storeVisitsLyEl.value, 10) : NaN;
+    var t  = storeVisitsEl   ? parseInt(storeVisitsEl.dataset.txns,   10) : NaN;
+    var tl = storeVisitsLyEl ? parseInt(storeVisitsLyEl.dataset.txns, 10) : NaN;
+    var cvr   = (v  > 0) ? t  / v  * 100 : NaN;
+    var cvrLy = (vl > 0) ? tl / vl * 100 : NaN;
+    if (storeCvrEl)    storeCvrEl.textContent    = !isNaN(cvr)   ? cvr.toFixed(1)   + '%' : '—';
+    if (storeCvrLyEl)  storeCvrLyEl.textContent  = !isNaN(cvrLy) ? cvrLy.toFixed(1) + '%' : '—';
+    if (storeCvrVsLyEl) {
+      if (!isNaN(cvr) && !isNaN(cvrLy) && cvrLy !== 0) {
+        var diff = ((cvr - cvrLy) / cvrLy * 100);
+        var sign = diff >= 0 ? '+' : '';
+        storeCvrVsLyEl.textContent = sign + diff.toFixed(1) + '%';
+        storeCvrVsLyEl.style.color = diff >= 0 ? '#007836' : '#FF2E8B';
+      } else {
+        storeCvrVsLyEl.innerHTML = '<span class="neut">—</span>';
+      }
+    }
+  }
+
+  fetch(SUPA_URL + '/rest/v1/weekly_report_notes?week_end=eq.' + WEEK_END + '&select=section_id,content', {headers: HDR})
+    .then(function(r) {
+      if (!r.ok) { console.error('[notes] load failed:', r.status, r.statusText); return []; }
+      return r.json();
+    })
+    .then(function(rows) {
+      console.log('[notes] loaded', rows.length, 'rows for', WEEK_END);
+      rows.forEach(function(row) {
+        if (row.section_id === 'store_visits') {
+          if (storeVisitsEl && row.content) { storeVisitsEl.value = row.content; calcStoreCVR(); }
+        } else if (row.section_id === 'store_visits_ly') {
+          if (storeVisitsLyEl && row.content) { storeVisitsLyEl.value = row.content; calcStoreCVR(); }
+        } else {
+          var el = document.querySelector('[data-section="' + row.section_id + '"]');
+          if (el && row.content) { el.innerHTML = row.content; }
+        }
+      });
+    })
+    .catch(function(err) { console.error('[notes] load error:', err); });
+
+  var timers = {};
+
+  document.querySelectorAll('.notes-field').forEach(function(el) {
+    el.addEventListener('input', function() {
+      var sid = el.dataset.section;
+      clearTimeout(timers[sid]);
+      timers[sid] = setTimeout(function() {
+        fetch(SUPA_URL + '/rest/v1/weekly_report_notes', {
+          method: 'POST',
+          headers: Object.assign({}, HDR, {'Prefer': 'resolution=merge-duplicates'}),
+          body: JSON.stringify({week_end: WEEK_END, section_id: sid, content: el.innerHTML})
+        })
+        .then(function(r) {
+          if (!r.ok) { console.error('[notes] save failed:', r.status, r.statusText); }
+          else { console.log('[notes] saved', sid); }
+        })
+        .catch(function(err) { console.error('[notes] save error:', err); });
+      }, 800);
+    });
+  });
+
+  function saveVisits(el, sid) {
+    el.addEventListener('input', function() {
+      calcStoreCVR();
+      clearTimeout(timers[sid]);
+      timers[sid] = setTimeout(function() {
+        fetch(SUPA_URL + '/rest/v1/weekly_report_notes', {
+          method: 'POST',
+          headers: Object.assign({}, HDR, {'Prefer': 'resolution=merge-duplicates'}),
+          body: JSON.stringify({week_end: WEEK_END, section_id: sid, content: el.value})
+        });
+      }, 800);
+    });
+  }
+  if (storeVisitsEl)   saveVisits(storeVisitsEl,   'store_visits');
+  if (storeVisitsLyEl) saveVisits(storeVisitsLyEl, 'store_visits_ly');
+})();
+</script>
+</body>
+</html>
